@@ -1,0 +1,58 @@
+version: "1.0"
+title: Ambient Sketch
+author: rikky-rikubou
+description: ランダムCVと残響を用いる試作パッチ
+duration: 10m
+tags: [ambient, generative]
+modules:
+  pam: Pamela's PRO Workout
+  rnd: Pachinko
+  osc:
+    name: Plaits
+    label: Voice
+  lfo: ochd
+  fx: StarLab
+  mix: Stmix
+groups:
+  control:
+    label: Control
+    modules: [pam, rnd, lfo]
+  audio:
+    label: Audio
+    modules: [osc, fx, mix]
+patch:
+  - pam.1 !> rnd."t CLK"
+  - rnd.t1 !> osc.TRIG
+  - rnd.X1 => osc.V/OCT
+  - lfo.5 => osc."TIMBRE CV"
+  - osc.OUT ~> fx("L IN", "L OUT") ~> mix."1 L"
+  - fx."R OUT" ~> mix."1 R"
+settings:
+  pam:
+    BPM: 48
+  osc:
+    model: Modal
+sections:
+  - name: Opening
+    from: 0s
+    to: 3m
+  - name: Main
+    from: 3m
+    to: 10m
+score:
+  - at: 0s
+    action: 録音を開始する
+  - from: 3m
+    to: 5m
+    ramp:
+      target: osc.TIMBRE
+      start: 10%
+      end: 50%
+  - at: 10m
+    action: 録音を終了する
+recordings:
+  - title: Take 01
+    path: recordings/take01.wav
+    duration: 10m
+notes: |
+  端子名・設定・音量を実機で検証すること。
