@@ -8,8 +8,8 @@
     <title>haisenfu</title>
     <!-- アイコンはまだない。指定がないと、ブラウザが /favicon.ico を取りに行き、404 がコンソールに出る -->
     <link rel="icon" href="data:," />
-    <script type="module" crossorigin src="./assets/index-DLeguE1N.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-B6doPc7a.css">
+    <script type="module" crossorigin src="./assets/index-DCr3a6vJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Dym9pVK2.css">
   </head>
   <body>
     <header class="toolbar">
@@ -24,12 +24,31 @@
         <span class="file-dirty" id="file-dirty"></span>
       </div>
       <span class="file-message" id="file-message" role="status"></span>
+      <!-- 名前・説明・アイコンは、main.ts が入れる -->
+      <button type="button" class="theme-toggle" id="theme-toggle"></button>
       <button type="button" class="help-toggle" id="help-toggle" aria-pressed="false" aria-controls="help">
         書き方
       </button>
+      <!-- リンク先とアイコンは、main.ts が入れる -->
+      <a
+        class="tool-link"
+        id="link-repository"
+        target="_blank"
+        rel="noopener"
+        aria-label="GitHub（利用条件と例のファイル）"
+        title="GitHub（利用条件と例のファイル）"
+      ></a>
+      <a
+        class="tool-link"
+        id="link-license"
+        target="_blank"
+        rel="noopener"
+        aria-label="使っているライブラリのライセンス"
+        title="使っているライブラリのライセンス"
+      ></a>
     </header>
     <main class="app">
-      <!-- 図の場所に重ねる。「書き方」ボタンから Tab で入れるように、エディターより前に置く -->
+      <!-- 図の場所に重ねる。「書き方」ボタンから Tab（上の帯のリンクの次）で入れるように、エディターより前に置く -->
       <section class="help" id="help" aria-labelledby="help-title" tabindex="0" hidden>
         <div class="help-head"><h2 id="help-title">書き方</h2></div>
         <div class="help-body" id="help-body"></div>
