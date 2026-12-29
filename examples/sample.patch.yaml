@@ -50,9 +50,5 @@ score:
       end: 50%
   - at: 10m
     action: 録音を終了する
-recordings:
-  - title: Take 01
-    path: recordings/take01.wav
-    duration: 10m
 notes: |
   端子名・設定・音量を実機で検証すること。

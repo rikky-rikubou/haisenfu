@@ -8,8 +8,8 @@
     <title>haisenfu</title>
     <!-- アイコンはまだない。指定がないと、ブラウザが /favicon.ico を取りに行き、404 がコンソールに出る -->
     <link rel="icon" href="data:," />
-    <script type="module" crossorigin src="./assets/index-DCr3a6vJ.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-Dym9pVK2.css">
+    <script type="module" crossorigin src="./assets/index-Dphjb5H8.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-w_OF_D6V.css">
   </head>
   <body>
     <header class="toolbar">
@@ -18,6 +18,11 @@
         <button type="button" id="file-new">新規</button>
         <button type="button" id="file-open" title="開く（Ctrl+O）">開く</button>
         <button type="button" id="file-save" title="保存（Ctrl+S）">保存</button>
+      </div>
+      <!-- 幅の狭い画面だけに出して、全面に出す欄を選ぶ -->
+      <div class="pane-tools" role="group" aria-label="表示">
+        <button type="button" id="pane-figure" aria-pressed="true">図</button>
+        <button type="button" id="pane-text" aria-pressed="false">テキスト</button>
       </div>
       <div class="file-current">
         <span class="file-name" id="file-name"></span>
@@ -47,8 +52,9 @@
         title="使っているライブラリのライセンス"
       ></a>
     </header>
-    <main class="app">
-      <!-- 図の場所に重ねる。「書き方」ボタンから Tab（上の帯のリンクの次）で入れるように、エディターより前に置く -->
+    <!-- data-pane は、幅の狭い画面で全面に出す欄。main.ts が入れ替える -->
+    <main class="app" data-pane="figure">
+      <!-- 図の場所に重ねる（幅の狭い画面では全面）。「書き方」ボタンから Tab（上の帯のリンクの次）で入れるように、エディターより前に置く -->
       <section class="help" id="help" aria-labelledby="help-title" tabindex="0" hidden>
         <div class="help-head"><h2 id="help-title">書き方</h2></div>
         <div class="help-body" id="help-body"></div>
@@ -68,34 +74,58 @@
         title="ドラッグか ←→ キーで幅を変える"
       ></div>
       <section class="figure" aria-label="図">
-        <div class="figure-head cluster">
-          <div id="legend" role="group" aria-label="凡例"></div>
-          <div class="figure-tools">
-            <span class="figure-status" id="status" role="status"></span>
-            <div class="zoom" role="group" aria-label="図の倍率">
-              <button
-                type="button"
-                id="zoom-out"
-                aria-label="縮小"
-                title="縮小（Ctrl+ホイールでも変えられる）"
-                disabled
-              >
-                −
+        <!-- 凡例と図。印刷では、この 1 まとまりを 1 ページにする（画面では箱を作らない） -->
+        <div class="figure-sheet">
+          <div class="figure-head cluster">
+            <div id="legend" role="group" aria-label="凡例"></div>
+            <div class="figure-tools">
+              <span class="figure-status" id="status" role="status"></span>
+              <div class="zoom" role="group" aria-label="図の倍率">
+                <button
+                  type="button"
+                  id="zoom-out"
+                  aria-label="縮小"
+                  title="縮小（Ctrl+ホイールでも変えられる）"
+                  disabled
+                >
+                  −
+                </button>
+                <span class="zoom-scale" id="zoom-scale"></span>
+                <button
+                  type="button"
+                  id="zoom-in"
+                  aria-label="拡大"
+                  title="拡大（Ctrl+ホイールでも変えられる）"
+                  disabled
+                >
+                  ＋
+                </button>
+                <button type="button" id="zoom-fit" aria-pressed="true" disabled>全体表示</button>
+              </div>
+              <button type="button" id="print" title="図と表を印刷する（印刷の画面で PDF にも保存できる）" disabled>
+                印刷
               </button>
-              <span class="zoom-scale" id="zoom-scale"></span>
-              <button type="button" id="zoom-in" aria-label="拡大" title="拡大（Ctrl+ホイールでも変えられる）" disabled>
-                ＋
-              </button>
-              <button type="button" id="zoom-fit" aria-pressed="true" disabled>全体表示</button>
             </div>
           </div>
-        </div>
-        <div class="figure-body" id="figure-body">
-          <div class="diagram-viewport" id="viewport" tabindex="0">
-            <div class="diagram-area" id="area"></div>
+          <div class="figure-body" id="figure-body">
+            <div class="diagram-viewport" id="viewport" tabindex="0">
+              <div class="diagram-area" id="area"></div>
+            </div>
+            <div id="message"></div>
           </div>
-          <div id="message"></div>
         </div>
+        <!-- 表の内容がないときは、境目と表を隠す -->
+        <div
+          class="divider"
+          id="tables-divider"
+          role="separator"
+          aria-orientation="horizontal"
+          aria-label="図と表の境目"
+          tabindex="0"
+          title="ドラッグか ↑↓ キーで高さを変える"
+          hidden
+        ></div>
+        <div class="tables" id="tables" role="region" aria-label="演奏と設定の表" tabindex="0" hidden></div>
       </section>
     </main>
   </body>
